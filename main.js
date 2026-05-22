@@ -78,6 +78,7 @@
       '  </div>',
       '</nav>',
       '<div class="nav__overlay" id="nav-overlay" aria-hidden="true">',
+      '  <button class="nav__overlay-close" id="nav-close" aria-label="Close menu">&times;</button>',
       '  <a href="#menu"     class="nav__overlay-link">Menu</a>',
       '  <a href="#catering" class="nav__overlay-link">Catering</a>',
       '  <a href="#about"    class="nav__overlay-link">About</a>',
@@ -394,6 +395,7 @@
   // Hamburger + full-screen overlay
   var toggle  = document.getElementById('nav-toggle');
   var overlay = document.getElementById('nav-overlay');
+  var navClose = document.getElementById('nav-close');
 
   function openOverlay() {
     overlay.classList.add('is-open');
@@ -412,6 +414,7 @@
   toggle.addEventListener('click', function () {
     overlay.classList.contains('is-open') ? closeOverlay() : openOverlay();
   });
+  navClose.addEventListener('click', closeOverlay);
   overlay.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', closeOverlay);
   });
